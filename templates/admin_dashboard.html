@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="page-admin">
+
+<div class="container admin-container">
+
+    <h1>💜 Helping Hands</h1>
+
+    <h2>Admin Dashboard</h2>
+
+    <p class="admin-welcome">Welcome, {{ name }}!</p>
+    <p>Manage and monitor the Helping Hands platform.</p>
+
+    <div class="admin-stats">
+
+        <a href="{{ url_for('admin_users') }}" class="dashboard-card">
+            <h3>Total Registered Users</h3>
+            <h2>{{ total_users }}</h2>
+            <p>View Registered Users →</p>
+        </a>
+
+        <a href="{{ url_for('admin_donations') }}" class="dashboard-card">
+            <h3>Total Donations</h3>
+            <h2>{{ total_donations }}</h2>
+            <p>View All Donations →</p>
+        </a>
+
+        <a href="{{ url_for('admin_offline_beneficiaries') }}" class="dashboard-card">
+            <h3>Offline Beneficiaries</h3>
+            <h2>{{ total_beneficiaries }}</h2>
+            <p>View Beneficiaries →</p>
+        </a>
+
+        <a href="{{ url_for('admin_registered_centres') }}" class="dashboard-card">
+            <h3>Registered Donation Centres</h3>
+            <h2>{{ total_centres }}</h2>
+            <p>View Donation Centres →</p>
+        </a>
+
+    </div>
+
+    <h2 class="admin-section-title">Manage Activities</h2>
+
+    <div class="admin-actions">
+
+        <a href="{{ url_for('admin_users') }}" class="dashboard-link">
+            👥 View All Registered Users
+        </a>
+
+        <a href="{{ url_for('admin_donations') }}" class="dashboard-link">
+            🎁 View All Donations
+        </a>
+
+        <a href="{{ url_for('admin_requests') }}" class="dashboard-link">
+            💌 View All Donation Requests
+        </a>
+
+    </div>
+
+    <br>
+
+    <a href="{{ url_for('logout') }}"
+       class="auth-button logout-button">
+        Logout
+    </a>
+
+</div>
+
+</body>
+</html>

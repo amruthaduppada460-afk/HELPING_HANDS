@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Requests | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-my-requests {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(48, 32, 68, 0.48), rgba(48, 32, 68, 0.48)),
+                url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1800")
+                center / cover fixed no-repeat !important;
+        }
+
+        .dashboard-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(30, 15, 50, 0.2);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #684b91;
+        }
+
+        .requests-intro {
+            text-align: center;
+            color: #51416F;
+            margin-bottom: 28px;
+        }
+
+        .role-box {
+            background: rgba(243, 237, 252, 0.92);
+            padding: 24px;
+            margin: 22px 0;
+            border-radius: 17px;
+            border-left: 5px solid #8064B5;
+        }
+
+        .role-box h3 {
+            color: #684b91;
+            margin-top: 0;
+        }
+
+        .role-box p {
+            color: #453b50;
+            line-height: 1.7;
+        }
+
+        .request-status {
+            display: inline-block;
+            background: #e5d8f7;
+            color: #51416F;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty-requests {
+            text-align: center;
+            background: #F3EDFC;
+            color: #51416F;
+            padding: 25px;
+            border-radius: 15px;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .dashboard-link {
+            display: inline-block;
+            background: #8064B5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            margin: 8px 5px;
+        }
+
+        .dashboard-link:hover {
+            background: #51416F;
+        }
+    </style>
+</head>
+
+<body class="page-my-requests">
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+        <h1>💜 Helping Hands</h1>
+        <h2>My Requests</h2>
+
+        <p class="requests-intro">
+            Track the donations you have requested.
+        </p>
+
+        {% if requests %}
+            {% for item in requests %}
+
+                <div class="role-box">
+
+                    <h3>{{ item.category }}</h3>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ item.description }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ item.location }}
+                    </p>
+
+                    <p>
+                        <strong>Request Status:</strong>
+                        <span class="request-status">
+                            {{ item.status }}
+                        </span>
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="empty-requests">
+                You have not requested any donations yet.
+            </p>
+
+        {% endif %}
+
+        <div class="links">
+
+            <a href="{{ url_for('available_donations') }}"
+               class="dashboard-link">
+                ← Back to Donations
+            </a>
+
+            <a href="{{ url_for('dashboard') }}"
+               class="dashboard-link">
+                Dashboard
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

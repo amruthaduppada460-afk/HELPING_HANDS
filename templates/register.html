@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Helping Hands</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="page-register">
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>♥ Helping Hands</h1>
+        <h2>Create Your Account</h2>
+
+        <p>Join us and become a helping hand.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Full Name *</label>
+            <input type="text" name="name"
+                   placeholder="Enter your full name" required>
+
+            <label>Email Address *</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+
+            <label>Mobile Number (Optional)</label>
+            <input type="tel" name="phone"
+                   placeholder="Enter mobile number">
+
+            <label>Password *</label>
+            <input type="password" name="password"
+                   placeholder="Minimum 8 characters"
+                   minlength="8" required>
+
+            <label>Select Account Type *</label>
+            <select name="role" required>
+                <option value="">Choose account type</option>
+                <option value="donor">Donor</option>
+                <option value="receiver">Receiver</option>
+                <option value="volunteer">Volunteer</option>
+            </select>
+
+            <button type="submit" class="auth-button">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="auth-link">
+            Already have an account?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+
+        <a href="{{ url_for('home') }}" class="back-home">
+            ← Back to Home
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

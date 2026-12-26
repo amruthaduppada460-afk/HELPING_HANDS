@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offline Beneficiaries | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.page-offline-beneficiaries {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(43, 28, 65, 0.35),
+                    rgba(43, 28, 65, 0.48)
+                ),
+                url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1800")
+                center/cover fixed no-repeat !important;
+        }
+
+        .page-offline-beneficiaries .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        .page-header {
+            text-align: center;
+            background: rgba(248, 241, 255, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            border-radius: 18px;
+            margin-bottom: 28px;
+            box-shadow: 0 6px 22px rgba(65,45,90,0.12);
+        }
+
+        .page-header h1 {
+            color: #7656A8;
+            margin: 0 0 12px;
+        }
+
+        .subtitle {
+            color: #746B80;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .beneficiary-card {
+            background: rgba(248, 241, 255, 0.88);
+            backdrop-filter: blur(8px);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 17px;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 6px 22px rgba(65,45,90,0.12);
+        }
+
+        .beneficiary-card h2 {
+            color: #7656A8;
+            margin-top: 0;
+            margin-bottom: 18px;
+        }
+
+        .beneficiary-card p {
+            margin: 12px 0;
+            color: #51416F;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: #EDE2FA;
+            color: #684B98;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .allocate-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #9475C5, #7656A8);
+            color: white;
+            padding: 11px 18px;
+            border-radius: 9px;
+            text-decoration: none;
+            margin-top: 12px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .allocate-btn:hover {
+            background: #5C4389;
+            transform: translateY(-2px);
+        }
+
+        .allocated-message {
+            color: #54865E !important;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            background: rgba(248, 241, 255, 0.90);
+            backdrop-filter: blur(8px);
+            padding: 35px;
+            border-radius: 17px;
+            color: #51416F;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            color: #65458F;
+            background: rgba(248, 241, 255, 0.90);
+            padding: 13px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            color: #51416F;
+        }
+
+        @media (max-width: 600px) {
+            .page-offline-beneficiaries .container {
+                padding: 15px;
+            }
+
+            .beneficiary-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-offline-beneficiaries">
+
+<div class="container">
+
+    <div class="page-header">
+        <h1>♥ Offline Beneficiaries</h1>
+
+        <p class="subtitle">
+            People registered by volunteers who need community support.
+        </p>
+    </div>
+
+    {% if beneficiaries %}
+
+        {% for person in beneficiaries %}
+
+        <div class="beneficiary-card">
+
+            <h2>{{ person['name'] }}</h2>
+
+            <p><strong>Address:</strong>
+                {{ person['address'] }}</p>
+
+            <p><strong>Phone:</strong>
+                {{ person['phone'] or 'Not provided' }}</p>
+
+            <p><strong>Item Needed:</strong>
+                {{ person['item_needed'] }}</p>
+
+            <p><strong>Quantity:</strong>
+                {{ person['quantity'] }}</p>
+
+            <p><strong>Donation Centre:</strong>
+                {{ person['centre_name'] or 'Not assigned' }}</p>
+
+            <p><strong>Status:</strong>
+                <span class="status">
+                    {{ person['status'] }}
+                </span>
+            </p>
+
+            {% if person['status'] == 'Pending' %}
+
+            <a href="{{ url_for('allocate_donation', beneficiary_id=person['id']) }}"
+               class="allocate-btn">
+                Allocate Donation
+            </a>
+
+            {% elif person['status'] == 'Allocated' %}
+
+            <p class="allocated-message">
+                Donation has been allocated successfully.
+            </p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Offline Beneficiaries Found</h3>
+            <p>Registered beneficiaries will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

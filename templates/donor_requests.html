@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Donation Requests | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-donor-requests {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(48, 32, 68, 0.48), rgba(48, 32, 68, 0.48)),
+                url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1800")
+                center / cover fixed no-repeat !important;
+        }
+
+        .dashboard-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .dashboard-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 8px 30px rgba(30, 15, 50, 0.2);
+        }
+
+        h1, h2 {
+            text-align: center;
+            color: #684b91;
+        }
+
+        .requests-intro {
+            text-align: center;
+            color: #51416F;
+            margin-bottom: 28px;
+        }
+
+        .role-box {
+            background: rgba(243, 237, 252, 0.93);
+            padding: 24px;
+            margin: 22px 0;
+            border-radius: 17px;
+            border-left: 5px solid #8064B5;
+        }
+
+        .role-box h3 {
+            color: #684b91;
+            margin-top: 0;
+        }
+
+        .role-box p {
+            color: #453b50;
+            line-height: 1.7;
+        }
+
+        button {
+            border: none;
+            padding: 11px 20px;
+            border-radius: 9px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 8px 5px 8px 0;
+        }
+
+        .accept-btn {
+            background: #8064B5;
+        }
+
+        .accept-btn:hover {
+            background: #51416F;
+        }
+
+        .reject-btn {
+            background: #c74765;
+        }
+
+        .reject-btn:hover {
+            background: #a32e4a;
+        }
+
+        .no-requests {
+            text-align: center;
+            background: #F3EDFC;
+            padding: 25px;
+            border-radius: 15px;
+            color: #51416F;
+        }
+
+        .dashboard-link {
+            display: inline-block;
+            background: #8064B5;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 25px;
+            margin: 8px 5px;
+        }
+
+        .dashboard-link:hover {
+            background: #51416F;
+        }
+
+        .bottom-links {
+            text-align: center;
+            margin-top: 25px;
+        }
+    </style>
+</head>
+
+<body class="page-donor-requests">
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+        <h1>💜 Helping Hands</h1>
+        <h2>Requests Received</h2>
+
+        <p class="requests-intro">
+            People who have requested your donated items.
+        </p>
+
+        {% if requests %}
+            {% for item in requests %}
+
+                <div class="role-box">
+
+                    <h3>{{ item.category }}</h3>
+
+                    <p>
+                        <strong>Description:</strong>
+                        {{ item.description }}
+                    </p>
+
+                    <p>
+                        <strong>Receiver Name:</strong>
+                        {{ item.receiver_name }}
+                    </p>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        {{ item.quantity }}
+                    </p>
+
+                    <p>
+                        <strong>Location:</strong>
+                        {{ item.location }}
+                    </p>
+
+                    <p>
+                        <strong>Request Status:</strong>
+                        {{ item.status }}
+                    </p>
+
+                    {% if item.status == 'Pending' %}
+
+                    <form action="{{ url_for('update_request',
+                        request_id=item.id, action='Accepted') }}"
+                        method="POST">
+
+                        <button type="submit" class="accept-btn">
+                            Accept Request
+                        </button>
+
+                    </form>
+
+                    <form action="{{ url_for('update_request',
+                        request_id=item.id, action='Rejected') }}"
+                        method="POST">
+
+                        <button type="submit" class="reject-btn">
+                            Reject Request
+                        </button>
+
+                    </form>
+
+                    {% else %}
+
+                    <p>
+                        <strong>Final Status:</strong>
+                        {{ item.status }}
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="no-requests">
+                No requests received yet.
+            </p>
+
+        {% endif %}
+
+        <div class="bottom-links">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="dashboard-link">
+                ← Back to Dashboard
+            </a>
+
+            <a href="{{ url_for('logout') }}"
+               class="dashboard-link">
+                Logout
+            </a>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

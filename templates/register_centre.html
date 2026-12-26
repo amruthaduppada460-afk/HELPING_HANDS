@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Donation Centre | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(rgba(48, 32, 68, 0.35), rgba(48, 32, 68, 0.35)),
+url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600")
+center / cover fixed no-repeat;
+            min-height: 100vh;
+        }
+
+        .centre-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+        }
+
+        .centre-card {
+            background: rgba(255,255,255,0.88);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            max-width: 480px;
+            padding: 35px;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 8px 28px rgba(65,45,90,0.15);
+        }
+
+        .centre-card h1 {
+            text-align: center;
+            color: #7656a8;
+            margin-bottom: 8px;
+        }
+
+        .centre-card h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #51416f;
+        }
+
+        .centre-card p {
+            text-align: center;
+            color: #746b80;
+            margin-bottom: 25px;
+        }
+
+        .centre-card label {
+            display: block;
+            margin: 16px 0 7px;
+            font-weight: bold;
+            color: #51416f;
+        }
+
+        .centre-card input,
+        .centre-card textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d9c9ed;
+            border-radius: 8px;
+            font-size: 15px;
+            background: rgba(255,255,255,0.9);
+            outline: none;
+        }
+
+        .centre-card input:focus,
+        .centre-card textarea:focus {
+            border-color: #9475c5;
+        }
+
+        .centre-card textarea {
+            height: 90px;
+            resize: vertical;
+        }
+
+        .centre-card button {
+            width: 100%;
+            padding: 13px;
+            margin-top: 25px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #9475c5, #7656a8);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .centre-card button:hover {
+            background: #5c4389;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7656a8;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        @media (max-width: 500px) {
+            .centre-card {
+                padding: 25px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="centre-container">
+    <div class="centre-card">
+
+        <h1>♥ Helping Hands</h1>
+        <h2>Register Donation Centre</h2>
+        <p>Help connect donations with people in need.</p>
+
+        <form method="POST">
+
+            <label>Centre Name</label>
+            <input type="text" name="centre_name"
+                   placeholder="Enter centre name" required>
+
+            <label>Centre Address</label>
+            <textarea name="address"
+                      placeholder="Enter complete address"
+                      required></textarea>
+
+            <label>Contact Person</label>
+            <input type="text" name="contact_person"
+                   placeholder="Enter contact person name" required>
+
+            <label>Phone Number</label>
+            <input type="tel" name="phone"
+                   placeholder="Enter 10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <button type="submit">Register Centre</button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Available Donations | Helping Hands</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="page-available-donations">
+
+<div class="dashboard-container">
+    <div class="dashboard-card">
+
+        <h1>💜 Helping Hands</h1>
+
+        <h2>Available Donations</h2>
+
+        <p class="donations-intro">
+            Find useful items donated by generous people.
+        </p>
+
+        {% if donations %}
+
+            {% for donation in donations %}
+
+            <div class="role-box">
+
+                <h3>{{ donation.category }}</h3>
+
+                <p>
+                    <strong>Description:</strong>
+                    {{ donation.description }}
+                </p>
+
+                <p>
+                    <strong>Quantity:</strong>
+                    {{ donation.quantity }}
+                </p>
+
+                <p>
+                    <strong>Location:</strong>
+                    {{ donation.location }}
+                </p>
+
+                <p>
+                    <strong>Donated By:</strong>
+                    {{ donation.donor_name }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ donation.status }}
+                </p>
+
+                <form action="{{ url_for('request_item', donation_id=donation.id) }}"
+                      method="POST">
+
+                    <button type="submit" class="request-item-btn">
+                        Request This Item
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p class="no-donations">
+                No donations are available right now.
+            </p>
+
+        {% endif %}
+
+        <a href="{{ url_for('dashboard') }}"
+           class="dashboard-link">
+            ← Back to Dashboard
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="auth-button logout-button">
+            Logout
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

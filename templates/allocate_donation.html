@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Allocate Donation | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-allocate-donation {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                linear-gradient(
+                    rgba(43, 28, 65, 0.38),
+                    rgba(43, 28, 65, 0.52)
+                ),
+                url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1800")
+                center/cover fixed no-repeat !important;
+            padding: 35px 15px;
+            box-sizing: border-box;
+        }
+
+        .allocate-container {
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .allocate-card {
+            padding: 32px;
+            border-radius: 22px;
+            background: rgba(248, 241, 255, 0.88);
+            backdrop-filter: blur(9px);
+            box-shadow: 0 10px 35px rgba(25, 10, 45, 0.22);
+        }
+
+        .allocate-card h1 {
+            text-align: center;
+            color: #7656A8;
+            margin-top: 0;
+        }
+
+        .allocate-card h2 {
+            text-align: center;
+            color: #51416F;
+            margin-bottom: 25px;
+        }
+
+        .beneficiary {
+            padding: 18px;
+            border-radius: 15px;
+            background: rgba(225, 210, 245, 0.72);
+            border: 1px solid #D2BFEA;
+            margin-bottom: 22px;
+        }
+
+        .beneficiary h3 {
+            color: #65458F;
+            margin-top: 0;
+        }
+
+        .beneficiary p {
+            color: #51445F;
+            line-height: 1.6;
+        }
+
+        .allocate-card label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #51416F;
+            font-weight: 600;
+        }
+
+        .allocate-card select,
+        .allocate-card input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CDBBE4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.92);
+            color: #453653;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .allocate-card select:focus,
+        .allocate-card input:focus {
+            outline: 2px solid #A88BD0;
+            border-color: #8064B5;
+        }
+
+        .allocate-card button {
+            width: 100%;
+            margin-top: 23px;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: #8064B5;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .allocate-card button:hover {
+            background: #61458F;
+            transform: translateY(-2px);
+        }
+
+        .allocate-message {
+            padding: 12px;
+            border-radius: 9px;
+            background: rgba(226, 210, 245, 0.8);
+            color: #51416F;
+        }
+
+        .empty {
+            padding: 20px;
+            text-align: center;
+            border-radius: 13px;
+            background: rgba(255, 255, 255, 0.75);
+            color: #655477;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #65458F;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .allocate-card {
+                padding: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-allocate-donation">
+
+<div class="container allocate-container">
+
+    <div class="allocate-card">
+
+        <h1>♥ Helping Hands</h1>
+        <h2>Allocate Donation</h2>
+
+        <div class="beneficiary">
+            <h3>Beneficiary Details</h3>
+
+            <p><strong>Beneficiary:</strong>
+                {{ beneficiary['name'] }}</p>
+
+            <p><strong>Item Needed:</strong>
+                {{ beneficiary['item_needed'] }}</p>
+
+            <p><strong>Required Quantity:</strong>
+                {{ beneficiary['quantity'] }}</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="allocate-message">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if donations %}
+
+        <form method="POST">
+
+            <label>Select Available Donation</label>
+
+            <select name="donation_id" required>
+                <option value="">Choose a donation</option>
+
+                {% for donation in donations %}
+                    <option value="{{ donation['id'] }}">
+                        {{ donation['category'] }} -
+                        {{ donation['description'] }} -
+                        Available: {{ donation['quantity'] }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <label>Allocated Quantity</label>
+
+            <input type="text"
+                   name="allocated_quantity"
+                   placeholder="Example: 3 kg rice"
+                   required>
+
+            <button type="submit">
+                Allocate Donation
+            </button>
+
+        </form>
+
+        {% else %}
+
+        <div class="empty">
+            <strong>No Available Donations</strong>
+            <p>Please check again when donations are available.</p>
+        </div>
+
+        {% endif %}
+
+        <a href="{{ url_for('offline_beneficiaries') }}"
+           class="back-link">
+            ← Back to Offline Beneficiaries
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

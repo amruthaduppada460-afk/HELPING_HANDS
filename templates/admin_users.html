@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Registered Users | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-admin-users {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                linear-gradient(
+                    rgba(42, 27, 65, 0.42),
+                    rgba(42, 27, 65, 0.55)
+                ),
+                url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1800")
+                center/cover fixed no-repeat !important;
+            padding: 35px 15px;
+            box-sizing: border-box;
+        }
+
+        .page-admin-users .container {
+            max-width: 950px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(248, 241, 255, 0.84);
+            backdrop-filter: blur(9px);
+            box-shadow: 0 10px 35px rgba(25, 10, 45, 0.22);
+            box-sizing: border-box;
+        }
+
+        .page-admin-users h1 {
+            color: #7656A8;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .page-admin-users h2 {
+            color: #51416F;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .page-admin-users > .container > p {
+            text-align: center;
+            color: #655477;
+            margin-bottom: 25px;
+        }
+
+        .page-admin-users .admin-user-card {
+            background: rgba(255, 255, 255, 0.79);
+            border: 1px solid rgba(190, 162, 220, 0.65);
+            border-radius: 17px;
+            padding: 22px;
+            margin: 18px 0;
+            box-shadow: 0 5px 15px rgba(77, 48, 105, 0.10);
+        }
+
+        .page-admin-users .admin-user-card h3 {
+            color: #65458F;
+            font-size: 21px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .page-admin-users .admin-user-card p {
+            color: #51445F;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .page-admin-users .admin-user-card form {
+            display: inline-block;
+            margin: 7px 7px 0 0;
+        }
+
+        .page-admin-users .admin-user-card button {
+            border: none;
+            border-radius: 9px;
+            padding: 10px 17px;
+            color: white;
+            background: #8064B5;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .page-admin-users .admin-user-card button:hover {
+            transform: translateY(-2px);
+            opacity: 0.9;
+        }
+
+        .page-admin-users .admin-user-card form:last-of-type button {
+            background: #D85C79 !important;
+            color: white !important;
+        }
+
+        .page-admin-users .container > a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            border-radius: 10px;
+            background: #8064B5;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .page-admin-users .container > a:hover {
+            background: #61458F;
+        }
+
+        @media (max-width: 600px) {
+            .page-admin-users .container {
+                padding: 18px;
+            }
+
+            .page-admin-users .admin-user-card {
+                padding: 17px;
+            }
+
+            .page-admin-users .admin-user-card form {
+                display: block;
+            }
+
+            .page-admin-users .admin-user-card button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-admin-users">
+
+<div class="container">
+
+    <h1>♥ Helping Hands</h1>
+    <h2>Registered Users</h2>
+
+    <p>View and manage all users registered on Helping Hands.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p>{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if users %}
+        {% for user in users %}
+
+        <div class="admin-user-card">
+
+            <h3>{{ user['name'] }}</h3>
+
+            <p><strong>Email:</strong> {{ user['email'] }}</p>
+
+            <p><strong>Phone:</strong>
+                {{ user['phone'] or 'Not provided' }}
+            </p>
+
+            <p><strong>Role:</strong>
+                {{ user['role']|title }}
+            </p>
+
+            <p>
+                <strong>Account Status:</strong>
+
+                {% if user['account_status'] == 'Active' %}
+                    <span style="color: green;">Active</span>
+                {% else %}
+                    <span style="color: red;">Inactive</span>
+                {% endif %}
+            </p>
+
+            {% if user['role'] != 'admin' %}
+
+                {% if user['account_status'] == 'Active' %}
+
+                    <form method="POST"
+                          action="{{ url_for('admin_user_status', user_id=user['id'], status='Inactive') }}">
+
+                        <button type="submit">
+                            Deactivate Account
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <form method="POST"
+                          action="{{ url_for('admin_user_status', user_id=user['id'], status='Active') }}">
+
+                        <button type="submit">
+                            Activate Account
+                        </button>
+
+                    </form>
+
+                {% endif %}
+
+                <form method="POST"
+                      action="{{ url_for('admin_delete_user', user_id=user['id']) }}"
+                      onsubmit="return confirm('Are you sure you want to delete this user?');">
+
+                    <button type="submit"
+                            style="background-color: red; color: white;">
+                        Delete User
+                    </button>
+
+                </form>
+
+            {% else %}
+
+                <p><strong>Admin Account</strong></p>
+
+            {% endif %}
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No registered users found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}">
+        Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

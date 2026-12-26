@@ -1,0 +1,2175 @@
+/* ==========================================
+   HELPING HANDS - PASTEL DREAM THEME
+   Purple + Lavender + Pink + Blue
+========================================== */
+
+:root {
+    --purple: #8064B5;
+    --deep-purple: #51416F;
+    --midnight: #302044;
+    --lavender: #D9C8F2;
+    --light-lavender: #F3EDFC;
+    --pink: #F8DCE8;
+    --light-pink: #FFF1F6;
+    --blue: #A9CBE8;
+    --light-blue: #EAF5FD;
+    --text: #403750;
+    --white: #FFFFFF;
+    --border: #C9B9ED;
+    --shadow: 0 6px 20px rgba(81, 65, 111, 0.12);
+}
+
+/* GENERAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #FFF9FC;
+    color: var(--text);
+    line-height: 1.7;
+}
+
+a {
+    color: var(--purple);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--midnight);
+}
+
+button, input, select, textarea {
+    font-family: inherit;
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 4%;
+    margin: 0 2% 20px;
+    background: var(--midnight) !important;
+    border-radius: 0 0 24px 24px;
+    box-shadow: 0 5px 18px rgba(48, 32, 68, 0.2);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white !important;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+.logo-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 32px;
+    background: linear-gradient(135deg, #E8DDF8, #F8DCE8);
+    border: 2px solid var(--lavender);
+    border-radius: 18px;
+}
+
+.nav-links,
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.navbar nav a,
+.nav-links a {
+    color: white !important;
+    padding: 9px 13px;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.navbar nav a:hover,
+.nav-links a:hover {
+    background: var(--lavender);
+    color: var(--midnight) !important;
+}
+
+.navbar select,
+#languageSelect {
+    background: var(--lavender) !important;
+    color: var(--midnight) !important;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 8px 12px;
+}
+
+/* HERO */
+
+.hero,
+.hero#home {
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    margin: 20px 3%;
+    border-radius: 30px;
+    overflow: hidden;
+    background-image:
+        linear-gradient(
+            rgba(25, 12, 40, 0.58),
+            rgba(25, 12, 40, 0.58)
+        ),
+        url("https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1800") !important;
+    background-size: cover !important;
+    background-position: center 40% !important;
+    background-repeat: no-repeat !important;
+    border: 2px solid var(--lavender);
+    box-shadow: var(--shadow);
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    color: white !important;
+    font-size: 48px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #FFF5FC !important;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.hero .btn,
+.hero button {
+    background: var(--pink) !important;
+    color: var(--midnight) !important;
+    border-radius: 30px;
+    padding: 13px 25px;
+}
+
+.hero .btn:hover,
+.hero button:hover {
+    background: var(--lavender) !important;
+}
+
+/* COMMON SECTIONS */
+
+section {
+    margin: 25px 3%;
+    padding: 55px 6%;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+section h2 {
+    text-align: center;
+    color: var(--deep-purple) !important;
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+section p {
+    color: var(--text) !important;
+}
+
+/* ABOUT US */
+
+.about.section,
+.about,
+#about {
+    background:
+        linear-gradient(rgba(255,255,255,0.72), rgba(255,255,255,0.72)),
+        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1400")
+        center / cover no-repeat !important;
+    border: 1px solid var(--lavender);
+    text-align: center;
+}
+
+.about p,
+#about p {
+    max-width: 850px;
+    margin: auto;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* DONATIONS */
+
+.section.donations,
+.donations,
+#donations {
+    background:
+        linear-gradient(rgba(255,240,247,0.72), rgba(255,240,247,0.72)),
+        url("https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1400")
+        center / cover no-repeat !important;
+    border: 1px solid var(--pink);
+}
+
+.category-container,
+.donation-container,
+.donation-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.category-card,
+.donation-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: white !important;
+    padding: 28px 20px;
+    min-height: 190px;
+    border: 2px solid var(--lavender);
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.category-card:hover,
+.donation-card:hover {
+    transform: translateY(-7px);
+    background: var(--light-lavender) !important;
+    border-color: var(--purple);
+}
+
+.category-card h3,
+.donation-card h3 {
+    color: var(--deep-purple) !important;
+    margin: 10px 0;
+}
+
+.category-card p,
+.donation-card p {
+    color: var(--text) !important;
+    margin: 8px 0;
+}
+
+.category-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+/* HOW IT WORKS */
+
+.how-section,
+.how-it-works,
+#how-it-works {
+    background:
+        linear-gradient(rgba(243,237,252,0.80), rgba(243,237,252,0.80)),
+        url("https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=1400")
+        center / cover no-repeat !important;
+    border: 1px solid var(--lavender);
+    text-align: center;
+}
+
+.how-section h2 {
+    text-align: center !important;
+    width: 100%;
+    margin: 0 auto 30px !important;
+}
+
+.how-section .steps,
+.steps-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+}
+
+.how-section .step,
+.how-section .step-card,
+.step-card {
+    background: white !important;
+    padding: 28px 22px;
+    border: 1px solid var(--lavender);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: 0.3s;
+}
+
+.how-section .step:hover,
+.step-card:hover {
+    transform: translateY(-5px);
+}
+
+.how-section .step h3,
+.step-card h3 {
+    color: var(--deep-purple) !important;
+    margin: 12px 0;
+}
+
+.how-section .step p,
+.step-card p {
+    color: var(--text) !important;
+}
+
+.step-number {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    border-radius: 50%;
+    background: var(--purple);
+    color: white;
+    font-weight: bold;
+}
+
+/* OFFLINE SUPPORT */
+
+.offline-section,
+.offline-support,
+#offline-support {
+    background:
+        linear-gradient(rgba(234,245,253,0.80), rgba(234,245,253,0.80)),
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1400")
+        center / cover no-repeat !important;
+    border: 1px solid var(--blue);
+    text-align: center;
+}
+
+.offline-section h2,
+.offline-support h2,
+#offline-support h2 {
+    color: var(--deep-purple) !important;
+}
+
+.offline-section p,
+.offline-support p,
+#offline-support p {
+    color: var(--text) !important;
+    max-width: 800px;
+    margin: auto;
+}
+
+/* CONTACT */
+
+.contact.section,
+.contact,
+#contact {
+    background:
+        linear-gradient(rgba(255,241,246,0.72), rgba(255,241,246,0.72)),
+        url("https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=1400")
+        center / cover no-repeat !important;
+    border: 1px solid var(--pink);
+    text-align: center;
+}
+
+.contact p,
+#contact p {
+    color: var(--text) !important;
+    margin: 8px 0;
+}
+
+/* BUTTONS */
+
+button,
+.btn,
+input[type="submit"] {
+    background: var(--purple) !important;
+    color: white !important;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    background: var(--midnight) !important;
+    color: white !important;
+    transform: translateY(-2px);
+}
+
+/* LOGIN AND REGISTER */
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    background: transparent !important;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: rgba(248, 239, 255, 0.96) !important;
+    backdrop-filter: blur(8px);
+    border: 2px solid var(--lavender);
+    border-top: 6px solid var(--purple);
+    border-radius: 28px;
+    box-shadow: 0 12px 35px rgba(30, 15, 45, 0.25);
+}
+
+.auth-card h1,
+.auth-card h2,
+.auth-card h3 {
+    color: var(--midnight) !important;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.auth-card p,
+.auth-card label {
+    color: var(--deep-purple) !important;
+}
+
+.auth-card label,
+form label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: 600;
+}
+
+.auth-card input,
+.auth-card select,
+.auth-card textarea {
+    width: 100%;
+    padding: 12px;
+    background: var(--light-blue) !important;
+    color: var(--text) !important;
+    border: 1px solid #B69CFF;
+    border-radius: 12px;
+}
+
+.auth-card input:focus,
+.auth-card select:focus,
+.auth-card textarea:focus {
+    background: var(--light-pink) !important;
+    border: 2px solid var(--purple);
+    outline: none;
+}
+
+.auth-card button,
+.auth-card .auth-button,
+.auth-card input[type="submit"] {
+    width: 100%;
+    margin-top: 22px;
+    background: var(--midnight) !important;
+    color: white !important;
+}
+
+.auth-card button:hover {
+    background: var(--purple) !important;
+}
+
+.auth-card a {
+    color: var(--deep-purple) !important;
+    font-weight: bold;
+}
+
+/* GENERAL FORMS */
+
+form {
+    color: var(--text);
+}
+
+form input,
+form select,
+form textarea {
+    max-width: 100%;
+    padding: 11px;
+    background: var(--light-blue) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+form input:focus,
+form select:focus,
+form textarea:focus {
+    outline: 2px solid var(--purple);
+}
+
+form textarea {
+    min-height: 100px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #88799D;
+}
+
+/* FLASH MESSAGES */
+
+.message {
+    padding: 13px 18px;
+    margin: 15px auto;
+    border-radius: 8px;
+    text-align: center;
+    max-width: 650px;
+}
+
+.message.success {
+    background: #E3F3E9 !important;
+    color: #285B40 !important;
+    border: 1px solid #438A68;
+}
+
+.message.error {
+    background: #FCE2EC !important;
+    color: #843B5B !important;
+    border: 1px solid #AD5480;
+}
+
+/* DASHBOARD */
+
+.dashboard-container {
+    min-height: 100vh;
+    padding: 35px 6%;
+    background: transparent !important;
+}
+
+.dashboard-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 25px;
+    color: var(--deep-purple);
+}
+
+.dashboard-brand img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.dashboard-heading,
+.dashboard-title {
+    text-align: center;
+    color: var(--deep-purple) !important;
+    margin-bottom: 25px;
+}
+
+.dashboard-links {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 22px !important;
+    width: 65%;
+    max-width: 850px;
+    margin: 35px auto !important;
+    padding: 15px;
+}
+
+.dashboard-links a,
+.dashboard-link {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 125px;
+    padding: 25px 18px !important;
+    background: linear-gradient(135deg, #E3D7F7, #F8DCE8) !important;
+    color: var(--deep-purple) !important;
+    border: 2px solid var(--lavender) !important;
+    border-radius: 22px;
+    font-size: 17px;
+    font-weight: bold;
+    box-shadow: var(--shadow);
+    transition: 0.3s ease;
+}
+
+.dashboard-links a:nth-child(even) {
+    background: linear-gradient(135deg, var(--light-blue), var(--lavender)) !important;
+}
+
+.dashboard-links a:hover,
+.dashboard-link:hover {
+    transform: translateY(-6px);
+    border-color: var(--purple) !important;
+    box-shadow: 0 12px 22px rgba(81, 65, 111, 0.2);
+}
+
+.dashboard-bottom {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.home-link {
+    color: var(--purple);
+    font-weight: bold;
+    margin: 10px;
+}
+
+.logout-button {
+    background: var(--midnight) !important;
+    color: white !important;
+    padding: 10px 22px;
+    border-radius: 8px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.logout-button:hover {
+    background: var(--purple) !important;
+}
+
+/* ROLE BOX */
+
+.role-box {
+    background: linear-gradient(135deg, var(--light-lavender), var(--light-pink)) !important;
+    color: var(--deep-purple) !important;
+    padding: 12px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 15px auto;
+    max-width: 500px;
+    border: 1px solid var(--border);
+}
+
+/* OTHER CONTENT CARDS */
+
+.card,
+.form-card,
+.content-card {
+    background: linear-gradient(145deg, #E3D7F7, #F8DCE8) !important;
+    color: var(--text) !important;
+    border: 1px solid var(--lavender);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+    padding: 22px;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.96) !important;
+    margin: 20px 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+th {
+    background: var(--midnight) !important;
+    color: white !important;
+    padding: 12px;
+}
+
+td {
+    padding: 11px;
+    border-bottom: 1px solid var(--lavender);
+    background: rgba(243, 237, 252, 0.95) !important;
+    color: var(--text) !important;
+}
+
+tr:hover td {
+    background: var(--pink) !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--midnight) !important;
+    color: white !important;
+    margin-top: 20px;
+    padding: 30px;
+    border-radius: 25px 25px 0 0;
+    text-align: center;
+}
+
+footer p {
+    color: white !important;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 800px) {
+    .category-container,
+    .donation-container,
+    .donation-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .how-section .steps,
+    .steps-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-links {
+        width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links,
+    .navbar nav {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 400px;
+        padding: 50px 7%;
+        margin: 12px 2%;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    section {
+        padding: 38px 5%;
+        margin: 16px 2%;
+    }
+
+    section h2 {
+        font-size: 26px;
+    }
+
+    .auth-card {
+        padding: 25px;
+    }
+
+    .dashboard-container {
+        padding: 25px 4%;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .nav-links {
+        gap: 8px;
+        font-size: 14px;
+    }
+
+    .category-container,
+    .donation-container,
+    .donation-grid,
+    .how-section .steps,
+    .steps-container,
+    .dashboard-links {
+        grid-template-columns: 1fr !important;
+    }
+
+    .dashboard-links {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   DEFAULT WEBSITE BACKGROUND
+   Individual pages can use their own images
+========================================== */
+
+body {
+    background-color: #FFF9FC;
+    color: var(--text);
+}
+
+/* LOGIN PAGE */
+
+body.page-login {
+    width: 100%;
+    min-height: 100vh !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(rgba(35, 20, 55, 0.25), rgba(35, 20, 55, 0.25)),
+        url("https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+body.page-login .auth-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+}
+
+/* REGISTRATION PAGE */
+
+body.page-register {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(45, 25, 65, 0.25), rgba(45, 25, 65, 0.25)),
+        url("https://www.boisestate.edu/research-resilience/wp-content/uploads/sites/234/2023/03/pexels-rodnae-productions-6646917-scaled.jpeg")
+        center / cover no-repeat fixed !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.page-register .auth-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent !important;
+}
+
+body.page-register .auth-card {
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border: 1px solid #D9C8F2;
+    box-shadow: 0 10px 35px rgba(40, 20, 65, 0.25);
+}
+
+/* DASHBOARD PAGE BACKGROUND */
+
+body.page-dashboard {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(
+            rgba(245, 238, 255, 0.55),
+            rgba(245, 238, 255, 0.55)
+        ),
+        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b")
+        center center / cover no-repeat fixed !important;
+}
+
+body.page-dashboard .dashboard-container {
+    min-height: 100vh;
+    background: transparent !important;
+}
+
+/* ADMIN DASHBOARD BACKGROUND */
+
+body.page-admin {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.45), rgba(245, 238, 255, 0.45)),
+        url("https://images.unsplash.com/photo-1593113598332-cd288d649433")
+        center center / cover no-repeat fixed !important;
+}
+
+/* ADMIN DASHBOARD LAYOUT */
+
+body.page-admin .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(200px, 1fr));
+    gap: 18px;
+    margin: 30px auto;
+    max-width: 850px;
+}
+
+body.page-admin .admin-stats .dashboard-card {
+    margin: 0;
+    border: 1px solid #D9C8F2;
+    border-radius: 14px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.92);
+}
+
+body.page-admin .admin-section-title {
+    margin: 30px 0 20px;
+}
+
+body.page-admin .admin-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+body.page-admin .admin-actions .dashboard-link {
+    flex: 1 1 200px;
+    max-width: 250px;
+    min-height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    margin: 0;
+    border: 1px solid #C9B9ED;
+    border-radius: 12px;
+    background: rgba(243, 237, 252, 0.95);
+    color: #51416F;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(81, 65, 111, 0.10);
+    transition: 0.3s;
+}
+
+body.page-admin .admin-actions .dashboard-link:hover {
+    background: #D9C8F2;
+    transform: translateY(-3px);
+}
+
+@media (max-width: 600px) {
+    body.page-admin .admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    body.page-admin .admin-actions {
+        flex-direction: column;
+    }
+
+    body.page-admin .admin-actions .dashboard-link {
+        width: 100%;
+        max-width: 320px;
+    }
+}
+
+/* ADMIN DONATIONS PAGE BACKGROUND */
+
+body.page-admin-donations {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.50), rgba(245, 238, 255, 0.50)),
+        url("https://images.unsplash.com/photo-1594708767771-a7502209ff51")
+        center center / cover no-repeat fixed !important;
+}
+
+/* ADMIN DONATIONS CARDS */
+
+body.page-admin-donations .donation-admin-container {
+    max-width: 1000px;
+    margin: 35px auto;
+}
+
+body.page-admin-donations .admin-donation-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+body.page-admin-donations .admin-donation-card {
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #D9C8F2;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 8px 22px rgba(81, 65, 111, 0.16);
+    transition: 0.3s ease;
+}
+
+body.page-admin-donations .admin-donation-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(81, 65, 111, 0.22);
+}
+
+body.page-admin-donations .admin-donation-card h3 {
+    color: #7656D6;
+    font-size: 22px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E5D9F5;
+}
+
+body.page-admin-donations .admin-donation-card p {
+    color: #403750;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+body.page-admin-donations .donation-status {
+    display: inline-block;
+    background: #F3EDFC;
+    color: #51416F;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 650px) {
+    body.page-admin-donations .admin-donation-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ADMIN USERS PAGE BACKGROUND */
+
+body.page-admin-users {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.48), rgba(245, 238, 255, 0.48)),
+        url("https://images.unsplash.com/photo-1529156069898-49953e39b3ac")
+        center center / cover no-repeat fixed !important;
+}
+
+/* ADMIN REGISTERED USERS CARDS */
+
+body.page-admin-users .container {
+    max-width: 1050px;
+    margin: 30px auto;
+}
+
+body.page-admin-users .admin-user-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #D9C8F2;
+    border-radius: 20px;
+    padding: 25px;
+    margin: 22px auto;
+    max-width: 850px;
+    box-shadow: 0 8px 22px rgba(81, 65, 111, 0.15);
+    text-align: left;
+}
+
+body.page-admin-users .admin-user-card h3 {
+    color: #7656D6;
+    font-size: 22px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid #E5D9F5;
+    padding-bottom: 12px;
+}
+
+body.page-admin-users .admin-user-card p {
+    margin: 10px 0;
+    line-height: 1.7;
+    color: #403750;
+}
+
+body.page-admin-users .admin-user-card form {
+    display: inline-block;
+    margin: 8px 8px 0 0;
+}
+
+body.page-admin-users .admin-user-card button {
+    border-radius: 10px;
+    padding: 10px 16px;
+    cursor: pointer;
+}
+
+/* ADMIN REQUESTS PAGE */
+
+body.page-admin-requests {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.52), rgba(245, 238, 255, 0.52)),
+        url("https://images.unsplash.com/photo-1532629345422-7515f3d16bb6")
+        center center / cover no-repeat fixed !important;
+}
+
+body.page-admin-requests .admin-requests-container {
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+body.page-admin-requests .admin-request-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 30px;
+}
+
+body.page-admin-requests .admin-request-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #D9C8F2;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: 0 8px 22px rgba(81, 65, 111, 0.15);
+    transition: 0.3s ease;
+}
+
+body.page-admin-requests .admin-request-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(81, 65, 111, 0.20);
+}
+
+body.page-admin-requests .admin-request-card h3 {
+    color: #7656D6;
+    font-size: 22px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #E5D9F5;
+}
+
+body.page-admin-requests .admin-request-card p {
+    color: #403750;
+    line-height: 1.8;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 650px) {
+    body.page-admin-requests .admin-request-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ALLOCATE DONATION PAGE */
+
+body.page-allocate-donation {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.48), rgba(245, 238, 255, 0.48)),
+        url("https://images.unsplash.com/photo-1608686207856-001b95cf60ca")
+        center center / cover no-repeat fixed !important;
+}
+
+body.page-allocate-donation .allocate-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 35px 15px;
+    box-sizing: border-box;
+}
+
+body.page-allocate-donation .allocate-card {
+    width: 100%;
+    max-width: 520px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 32px;
+    border-radius: 22px;
+    border: 2px solid #D9C8F2;
+    box-shadow: 0 10px 30px rgba(81, 65, 111, 0.20);
+    box-sizing: border-box;
+}
+
+body.page-allocate-donation .allocate-card h1 {
+    text-align: center;
+    color: #7656D6;
+}
+
+body.page-allocate-donation .allocate-card h2 {
+    text-align: center;
+    color: #51416F;
+    margin: 15px 0 25px;
+}
+
+body.page-allocate-donation .beneficiary {
+    background: #F3EDFC;
+    border: 1px solid #D9C8F2;
+    padding: 18px;
+    border-radius: 15px;
+    margin: 20px 0;
+}
+
+body.page-allocate-donation .beneficiary h3 {
+    color: #7656D6;
+    margin-bottom: 12px;
+}
+
+body.page-allocate-donation .beneficiary p {
+    color: #403750;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+body.page-allocate-donation .allocate-card label {
+    display: block;
+    margin: 18px 0 8px;
+    color: #51416F;
+    font-weight: bold;
+}
+
+body.page-allocate-donation .allocate-card select,
+body.page-allocate-donation .allocate-card input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #C9B9ED;
+    border-radius: 10px;
+    font-size: 15px;
+    background: #FFF9FD;
+    box-sizing: border-box;
+}
+
+body.page-allocate-donation .allocate-card button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 25px;
+    background: #8064B5;
+    color: white;
+    border: none;
+    border-radius: 11px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.page-allocate-donation .allocate-card button:hover {
+    background: #51416F;
+}
+
+body.page-allocate-donation .allocate-message {
+    color: #7656D6;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+body.page-allocate-donation .empty {
+    background: #FFF1F6;
+    border: 1px solid #F0C9DC;
+    padding: 18px;
+    border-radius: 12px;
+    color: #51416F;
+    text-align: center;
+}
+
+body.page-allocate-donation .back-link {
+    display: block;
+    text-align: center;
+    margin-top: 22px;
+    color: #7656D6;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 550px) {
+    body.page-allocate-donation .allocate-card {
+        padding: 22px;
+    }
+}
+
+/* CLICKABLE ADMIN DASHBOARD STATISTICS */
+
+body.page-admin .admin-stats a.dashboard-card {
+    display: block;
+    text-decoration: none;
+    color: #51416F;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+body.page-admin .admin-stats a.dashboard-card:hover {
+    transform: translateY(-5px);
+    border-color: #8064B5;
+    box-shadow: 0 10px 25px rgba(81, 65, 111, 0.22);
+}
+
+body.page-admin .admin-stats a.dashboard-card h3 {
+    color: #7656D6;
+}
+
+body.page-admin .admin-stats a.dashboard-card h2 {
+    color: #51416F;
+    font-size: 30px;
+}
+
+body.page-admin .admin-stats a.dashboard-card p {
+    color: #7656D6;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* ADD DONATION PAGE */
+
+body.page-donation {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(rgba(245, 238, 255, 0.42), rgba(245, 238, 255, 0.42)),
+        url("https://storage.googleapis.com/torg-cms-media/media/original_images/how_to_start_a_food_pantry.png")
+        center center / cover no-repeat fixed !important;
+}
+
+body.page-donation .auth-container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px;
+    box-sizing: border-box;
+    background: transparent !important;
+}
+
+body.page-donation .auth-card {
+    width: 100%;
+    max-width: 550px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #D9C8F2;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(81, 65, 111, 0.18);
+}
+
+body.page-donation .auth-card h1 {
+    color: #7656D6;
+    text-align: center;
+}
+
+body.page-donation .auth-card h2 {
+    color: #51416F;
+    text-align: center;
+    margin: 15px 0;
+}
+
+body.page-donation .auth-card label {
+    display: block;
+    color: #51416F;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+body.page-donation .auth-card input,
+body.page-donation .auth-card select,
+body.page-donation .auth-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #C9B9ED;
+    border-radius: 10px;
+    background: #FFF9FD;
+    box-sizing: border-box;
+    font-size: 15px;
+}
+
+body.page-donation .auth-card .auth-button {
+    width: 100%;
+    margin-top: 22px;
+    border-radius: 10px;
+    background: #8064B5;
+}
+
+body.page-donation .auth-card .auth-button:hover {
+    background: #51416F;
+}
+
+@media (max-width: 550px) {
+    body.page-donation .auth-card {
+        padding: 22px;
+    }
+}
+
+/* DONOR DASHBOARD - COMPACT VERTICAL LINKS */
+
+body.page-dashboard .donor-dashboard-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 430px;
+    margin: 25px auto;
+}
+
+body.page-dashboard .donor-dashboard-links .dashboard-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    min-height: 58px;
+    box-sizing: border-box;
+    padding: 15px 22px;
+    margin: 0;
+    border: 1px solid #C9B9ED;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #51416F;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: left;
+    box-shadow: 0 5px 14px rgba(81, 65, 111, 0.12);
+    transition: 0.3s ease;
+}
+
+body.page-dashboard .donor-dashboard-links .dashboard-link span {
+    font-size: 21px;
+    color: #8064B5;
+}
+
+body.page-dashboard .donor-dashboard-links .dashboard-link:hover {
+    background: #F3EDFC;
+    border-color: #8064B5;
+    transform: translateY(-3px);
+}
+
+/* RECEIVER DASHBOARD - COMPACT VERTICAL LINKS */
+
+body.page-dashboard .receiver-dashboard-links {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    max-width: 430px;
+    margin: 25px auto;
+}
+
+body.page-dashboard .receiver-dashboard-links .dashboard-link {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 14px;
+    width: 100%;
+    min-height: 58px;
+    box-sizing: border-box;
+    padding: 15px 22px;
+    margin: 0;
+    border: 1px solid #C9B9ED;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.94);
+    color: #51416F;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: left;
+    box-shadow: 0 5px 14px rgba(81, 65, 111, 0.12);
+    transition: 0.3s ease;
+}
+
+body.page-dashboard .receiver-dashboard-links .dashboard-link span {
+    font-size: 21px;
+    color: #8064B5;
+}
+
+body.page-dashboard .receiver-dashboard-links .dashboard-link:hover {
+    background: #F3EDFC;
+    border-color: #8064B5;
+    transform: translateY(-3px);
+}
+
+/* ==========================================
+   RECEIVER DASHBOARD - FULL PAGE BACKGROUND
+   Rounded dashboard card
+========================================== */
+
+html,
+body.page-dashboard.page-receiver {
+    width: 100%;
+    min-height: 100%;
+    margin: 0;
+}
+
+body.page-dashboard.page-receiver {
+    min-height: 100vh !important;
+    background:
+        linear-gradient(
+            rgba(245, 238, 255, 0.42),
+            rgba(245, 238, 255, 0.42)
+        ),
+        url("https://static.wixstatic.com/media/48f302_e091ba2eeff84384a462f05999afa8a8~mv2.png/v1/fill/w_980%2Ch_647%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/Community%20Service%20Hero.png")
+        center center / cover no-repeat fixed !important;
+}
+
+/* Keep the entire page background visible */
+
+body.page-dashboard.page-receiver .dashboard-container {
+    width: 100%;
+    min-height: 100vh;
+    padding: 35px 6%;
+    background: transparent !important;
+}
+
+/* Rounded dashboard content card */
+
+body.page-dashboard.page-receiver .dashboard-card {
+    width: 100%;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.93) !important;
+    border: 2px solid #D9C8F2 !important;
+    border-radius: 28px !important;
+    box-shadow: 0 12px 30px rgba(81, 65, 111, 0.20);
+}
+
+/* Keep other dashboard cards rounded */
+
+body.page-dashboard .dashboard-card {
+    border-radius: 22px;
+}
+
+/* MOBILE BACKGROUND FIX */
+
+@media (max-width: 768px) {
+    body,
+    .dashboard-container {
+        background-attachment: scroll !important;
+    }
+
+    body.page-dashboard.page-receiver {
+        background-attachment: scroll !important;
+    }
+
+    body.page-dashboard.page-receiver .dashboard-container {
+        padding: 25px 4%;
+    }
+
+    body.page-dashboard.page-receiver .dashboard-card {
+        padding: 22px;
+        border-radius: 24px !important;
+    }
+}
+/* HOME PAGE - HELPING HANDS BACKGROUND */
+body > section.hero#home {
+    background-image:
+        linear-gradient(
+            rgba(40, 25, 55, 0.48),
+            rgba(40, 25, 55, 0.48)
+        ),
+        url("https://1ngo.sgp1.digitaloceanspaces.com/media/karnatakafoodbank/food_bank_distrib_200kb.jpg") !important;
+
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+}
+/* ==================================
+   ADMIN DASHBOARD - HELPING HANDS
+================================== */
+
+body.page-admin {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(245, 238, 255, 0.38),
+            rgba(245, 238, 255, 0.38)
+        ),
+        url("https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-admin .admin-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.91);
+    border: 2px solid #D9C8F2;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(81, 65, 111, 0.18);
+    text-align: center;
+}
+
+body.page-admin .admin-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 30px 0;
+}
+
+body.page-admin .dashboard-card {
+    display: block;
+    padding: 25px;
+    color: #51416F;
+    text-decoration: none;
+    background: linear-gradient(135deg, #F3EDFC, #F8DCE8);
+    border: 1px solid #D9C8F2;
+    border-radius: 20px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+body.page-admin .dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(81, 65, 111, 0.18);
+}
+
+body.page-admin .dashboard-card h2 {
+    color: #8064B5;
+    font-size: 32px;
+}
+
+body.page-admin .admin-section-title {
+    color: #51416F;
+    margin: 30px 0 20px;
+}
+
+body.page-admin .admin-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+body.page-admin .dashboard-link {
+    padding: 14px 22px;
+    border-radius: 14px;
+    background: #8064B5;
+    color: white;
+    text-decoration: none;
+}
+
+body.page-admin .admin-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.91);
+    border: 2px solid #D9C8F2;
+    border-radius: 25px;
+    box-shadow: 0 12px 35px rgba(81, 65, 111, 0.18);
+    text-align: center;
+}
+
+/* ==================================
+   ADMIN DONATIONS PAGE
+================================== */
+
+body.page-admin-donations {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            rgba(40, 25, 55, 0.35),
+            rgba(40, 25, 55, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-admin-donations .donation-admin-container {
+    max-width: 1100px;
+    margin: 35px auto;
+    padding: 35px;
+    text-align: center;
+    background: rgba(243, 237, 252, 0.20);
+    border: 1px solid rgba(217, 200, 242, 0.55);
+    border-radius: 25px;
+    box-shadow: 0 12px 30px rgba(48, 32, 68, 0.15);
+}
+
+body.page-admin-donations .admin-donation-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 30px;
+}
+
+body.page-admin-donations .admin-donation-card {
+    padding: 25px;
+    text-align: left;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid #D9C8F2;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(81, 65, 111, 0.12);
+}
+
+body.page-admin-donations .admin-donation-card h3 {
+    color: #51416F;
+}
+
+body.page-admin-donations .donation-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #E6D9F7;
+    color: #51416F;
+}
+
+@media (max-width: 650px) {
+    body.page-admin-donations .donation-admin-container {
+        margin: 15px;
+        padding: 20px;
+    }
+
+    body.page-admin-donations .admin-donation-list {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   EDIT DONATION - PURPLE DREAM THEME
+===================================== */
+
+body.page-edit-donation {
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 15px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(40, 25, 55, 0.35),
+            rgba(40, 25, 55, 0.35)
+        ),
+        url("https://images.unsplash.com/photo-1469571486292-0ba58a3f068b?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-edit-donation .edit-container {
+    max-width: 550px;
+    margin: 20px auto;
+    padding: 35px;
+
+    background: rgba(243, 237, 252, 0.28);
+    border: 1px solid rgba(217, 200, 242, 0.65);
+    border-radius: 25px;
+
+    box-shadow: 0 10px 30px rgba(48, 32, 68, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+body.page-edit-donation h1,
+body.page-edit-donation h2 {
+    text-align: center;
+    color: #51416F;
+}
+
+body.page-edit-donation p {
+    text-align: center;
+    color: #302044;
+}
+
+body.page-edit-donation label {
+    display: block;
+    margin-top: 18px;
+    font-weight: bold;
+    color: #51416F;
+}
+
+body.page-edit-donation input,
+body.page-edit-donation select,
+body.page-edit-donation textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    box-sizing: border-box;
+
+    border: 1px solid #B69CFF;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.88);
+    font-size: 15px;
+}
+
+body.page-edit-donation button {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+
+    background: #8064B5;
+    color: white;
+    border: none;
+    border-radius: 14px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+body.page-edit-donation button:hover {
+    background: #51416F;
+}
+
+body.page-edit-donation .back {
+    display: block;
+    text-align: center;
+    margin-top: 20px;
+    color: #51416F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    body.page-edit-donation .edit-container {
+        padding: 22px;
+    }
+}
+/* ==========================================
+   DONOR REQUESTS - PURPLE DREAM THEME
+   Unique community-help background
+========================================== */
+
+body.page-donor-requests {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 15px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(40, 25, 55, 0.32),
+            rgba(40, 25, 55, 0.32)
+        ),
+        url("https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-donor-requests .dashboard-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+body.page-donor-requests .dashboard-card {
+    padding: 30px;
+    border-radius: 28px;
+
+    background: rgba(243, 237, 252, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+
+    box-shadow: 0 12px 35px rgba(30, 20, 45, 0.22);
+    backdrop-filter: blur(5px);
+}
+
+body.page-donor-requests h1,
+body.page-donor-requests h2 {
+    text-align: center;
+    color: #51416F;
+}
+
+body.page-donor-requests .requests-intro {
+    text-align: center;
+    color: #302044;
+    font-size: 16px;
+}
+
+body.page-donor-requests .role-box {
+    margin: 25px 0;
+    padding: 23px;
+
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(217, 200, 242, 0.8);
+    border-radius: 22px;
+
+    box-shadow: 0 6px 18px rgba(48, 32, 68, 0.12);
+}
+
+body.page-donor-requests .role-box h3 {
+    color: #684C99;
+    font-size: 21px;
+}
+
+body.page-donor-requests .role-box p {
+    color: #392C50;
+    line-height: 1.7;
+}
+
+body.page-donor-requests .role-box strong {
+    color: #51416F;
+}
+
+body.page-donor-requests .role-box form {
+    display: inline-block;
+    margin: 8px 8px 5px 0;
+}
+
+body.page-donor-requests button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 13px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+body.page-donor-requests .accept-btn {
+    background: #8064B5;
+}
+
+body.page-donor-requests .accept-btn:hover {
+    background: #51416F;
+}
+
+body.page-donor-requests .reject-btn {
+    background: #C87591;
+}
+
+body.page-donor-requests .reject-btn:hover {
+    background: #A94D70;
+}
+
+body.page-donor-requests .no-requests {
+    text-align: center;
+    padding: 25px;
+    color: #51416F;
+    background: rgba(255, 255, 255, 0.65);
+    border-radius: 18px;
+}
+
+body.page-donor-requests .dashboard-link {
+    display: inline-block;
+    margin: 10px 8px 0 0;
+    padding: 12px 18px;
+
+    background: #8064B5;
+    color: white;
+    text-decoration: none;
+    border-radius: 13px;
+    font-weight: bold;
+}
+
+body.page-donor-requests .dashboard-link:hover {
+    background: #51416F;
+}
+
+@media (max-width: 600px) {
+    body.page-donor-requests .dashboard-card {
+        padding: 18px;
+    }
+
+    body.page-donor-requests .role-box {
+        padding: 16px;
+    }
+}
+/* ==========================================
+   AVAILABLE DONATIONS - PURPLE THEME
+========================================== */
+
+body.page-available-donations {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 15px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(40, 25, 55, 0.30),
+            rgba(40, 25, 55, 0.30)
+        ),
+        url("https://images.unsplash.com/photo-1512436991641-6745cdb1723f?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-available-donations .dashboard-container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+body.page-available-donations .dashboard-card {
+    padding: 30px;
+    border-radius: 28px;
+    background: rgba(243, 237, 252, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 12px 35px rgba(30, 20, 45, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+body.page-available-donations h1,
+body.page-available-donations h2 {
+    text-align: center;
+    color: #51416F;
+}
+
+body.page-available-donations .donations-intro {
+    text-align: center;
+    color: #302044;
+}
+
+body.page-available-donations .role-box {
+    margin: 24px 0;
+    padding: 23px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #D9C8F2;
+    box-shadow: 0 6px 18px rgba(48, 32, 68, 0.12);
+}
+
+body.page-available-donations .role-box h3 {
+    color: #684C99;
+    font-size: 21px;
+}
+
+body.page-available-donations .role-box p {
+    color: #392C50;
+    line-height: 1.7;
+}
+
+body.page-available-donations .role-box strong {
+    color: #51416F;
+}
+
+body.page-available-donations .request-item-btn {
+    margin-top: 10px;
+    padding: 13px 22px;
+    background: #8064B5;
+    color: white;
+    border: none;
+    border-radius: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+body.page-available-donations .request-item-btn:hover {
+    background: #51416F;
+}
+
+body.page-available-donations .no-donations {
+    text-align: center;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.7);
+    color: #51416F;
+}
+
+body.page-available-donations .dashboard-link,
+body.page-available-donations .logout-button {
+    display: inline-block;
+    margin: 10px 8px 0 0;
+    padding: 12px 18px;
+    background: #8064B5;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 13px;
+    font-weight: bold;
+}
+
+body.page-available-donations .dashboard-link:hover,
+body.page-available-donations .logout-button:hover {
+    background: #51416F;
+}
+
+@media (max-width: 600px) {
+    body.page-available-donations .dashboard-card {
+        padding: 18px;
+    }
+
+    body.page-available-donations .role-box {
+        padding: 16px;
+    }
+}
+/* ==========================================
+   MY REQUESTS - PURPLE DREAM THEME
+========================================== */
+
+body.page-my-requests {
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px 15px;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            rgba(40, 25, 55, 0.30),
+            rgba(40, 25, 55, 0.30)
+        ),
+        url("https://images.unsplash.com/photo-1593113598332-cd288d649433?w=1600")
+        center center / cover fixed no-repeat;
+}
+
+body.page-my-requests .dashboard-container {
+    width: 100%;
+    max-width: 900px;
+    margin: auto;
+}
+
+body.page-my-requests .dashboard-card {
+    padding: 30px;
+    border-radius: 28px;
+    background: rgba(243, 237, 252, 0.30);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 12px 35px rgba(30, 20, 45, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+body.page-my-requests h1,
+body.page-my-requests h2 {
+    text-align: center;
+    color: #51416F;
+}
+
+body.page-my-requests .requests-intro {
+    text-align: center;
+    color: #302044;
+}
+
+body.page-my-requests .role-box {
+    margin: 24px 0;
+    padding: 23px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.76);
+    border: 1px solid #D9C8F2;
+    box-shadow: 0 6px 18px rgba(48, 32, 68, 0.12);
+}
+
+body.page-my-requests .role-box h3 {
+    color: #684C99;
+    font-size: 21px;
+}
+
+body.page-my-requests .role-box p {
+    color: #392C50;
+    line-height: 1.7;
+}
+
+body.page-my-requests .role-box strong {
+    color: #51416F;
+}
+
+body.page-my-requests .request-status {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #E8DDF8;
+    color: #51416F;
+    font-weight: bold;
+}
+
+body.page-my-requests .empty-requests {
+    text-align: center;
+    padding: 25px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #51416F;
+}
+
+body.page-my-requests .dashboard-link {
+    display: inline-block;
+    margin: 10px 8px 0 0;
+    padding: 12px 18px;
+    background: #8064B5;
+    color: white;
+    text-decoration: none;
+    border-radius: 13px;
+    font-weight: bold;
+}
+
+body.page-my-requests .dashboard-link:hover {
+    background: #51416F;
+}
+
+@media (max-width: 600px) {
+    body.page-my-requests .dashboard-card {
+        padding: 18px;
+    }
+
+    body.page-my-requests .role-box {
+        padding: 16px;
+    }
+}

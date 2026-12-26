@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Donations | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(48, 32, 68, 0.48), rgba(48, 32, 68, 0.48)),
+                url("https://images.unsplash.com/photo-1594708767771-a7502209ff51?w=1800")
+                center / cover fixed no-repeat;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        .heading {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .heading h1 {
+            font-size: 32px;
+        }
+
+        .donation-card {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 8px 25px rgba(30, 15, 50, 0.18);
+        }
+
+        .donation-card h3 {
+            color: #684b91;
+            margin-top: 0;
+            font-size: 22px;
+        }
+
+        .donation-card p {
+            color: #453b50;
+            line-height: 1.7;
+        }
+
+        .message {
+            background: rgba(255,255,255,0.9);
+            padding: 14px;
+            border-radius: 12px;
+            color: #51416F;
+            text-align: center;
+        }
+
+        .empty {
+            background: rgba(255,255,255,0.9);
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            color: #51416F;
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #8064B5;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background: #51416F;
+        }
+
+        hr {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="heading">
+        <h1>♥ Helping Hands</h1>
+        <h2>Available Donations</h2>
+        <p>These donations are still available for beneficiaries.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <p class="message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if donations %}
+
+        {% for donation in donations %}
+
+            <div class="donation-card">
+                <h3>{{ donation['category'] }}</h3>
+
+                <p><strong>Description:</strong>
+                    {{ donation['description'] }}</p>
+
+                <p><strong>Remaining Quantity:</strong>
+                    {{ donation['quantity'] }}</p>
+
+                <p><strong>Location:</strong>
+                    {{ donation['location'] }}</p>
+
+                <p><strong>Status:</strong>
+                    {{ donation['status'] }}</p>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Available Donations</h3>
+            <p>No available donations at the moment.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

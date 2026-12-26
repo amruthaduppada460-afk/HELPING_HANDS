@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Donation | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-donation {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                linear-gradient(
+                    rgba(43, 28, 65, 0.38),
+                    rgba(43, 28, 65, 0.52)
+                ),
+                url("https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=1800")
+                center/cover fixed no-repeat !important;
+            padding: 35px 15px;
+            box-sizing: border-box;
+        }
+
+        .auth-container {
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .auth-card {
+            padding: 32px;
+            border-radius: 22px;
+            background: rgba(248, 241, 255, 0.88);
+            backdrop-filter: blur(9px);
+            box-shadow: 0 10px 35px rgba(25, 10, 45, 0.22);
+            box-sizing: border-box;
+        }
+
+        .auth-card h1 {
+            text-align: center;
+            color: #7656A8;
+            margin-top: 0;
+        }
+
+        .auth-card h2 {
+            text-align: center;
+            color: #51416F;
+        }
+
+        .auth-card > p {
+            text-align: center;
+            color: #655477;
+            margin-bottom: 25px;
+        }
+
+        .auth-card label {
+            display: block;
+            margin: 17px 0 8px;
+            color: #51416F;
+            font-weight: 600;
+        }
+
+        .auth-card input,
+        .auth-card select,
+        .auth-card textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #CDBBE4;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.93);
+            color: #453653;
+            font-size: 15px;
+            font-family: inherit;
+            box-sizing: border-box;
+        }
+
+        .auth-card input:focus,
+        .auth-card select:focus,
+        .auth-card textarea:focus {
+            outline: 2px solid #A88BD0;
+            border-color: #8064B5;
+        }
+
+        .auth-card textarea {
+            resize: vertical;
+        }
+
+        .auth-card button.auth-button {
+            width: 100%;
+            margin-top: 24px;
+            padding: 14px;
+            border: none;
+            border-radius: 11px;
+            background: #8064B5;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .auth-card button.auth-button:hover {
+            background: #61458F;
+            transform: translateY(-2px);
+        }
+
+        .auth-card .message {
+            padding: 12px;
+            border-radius: 9px;
+            margin: 10px 0;
+            background: rgba(226, 210, 245, 0.8);
+            color: #51416F;
+        }
+
+        .auth-card .back-home {
+            display: inline-block;
+            margin-top: 22px;
+            color: #65458F;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .auth-card .back-home:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .auth-card {
+                padding: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-donation">
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h1>♥ Helping Hands</h1>
+        <h2>Add Your Donation</h2>
+
+        <p>Your small contribution can make a big difference!</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="message {{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Select Donation Category</label>
+
+            <select name="category" required>
+                <option value="">Choose category</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Books and Stationery">Books and Stationery</option>
+                <option value="Shoes and Household Items">Shoes and Household Items</option>
+                <option value="Reusable Items">Reusable Items</option>
+                <option value="Medicines">Medicines (Authorised organisations only)</option>
+            </select>
+
+            <label>Item Description</label>
+
+            <textarea name="description"
+            placeholder="Describe the items you want to donate"
+            rows="4" required></textarea>
+
+            <label>Quantity</label>
+
+            <input type="text" name="quantity"
+            placeholder="Example: 5 books or 10 shirts"
+            required>
+
+            <label>Pickup / Donation Location</label>
+
+            <input type="text" name="location"
+            placeholder="Enter your area or donation centre"
+            required>
+
+            <button type="submit" class="auth-button">
+                Submit Donation
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-home">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

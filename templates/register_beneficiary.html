@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Offline Beneficiary Registration | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.page-register-beneficiary {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    rgba(43, 28, 65, 0.35),
+                    rgba(43, 28, 65, 0.48)
+                ),
+                url("https://images.unsplash.com/photo-1531206715517-5c0ba140b2b8?w=1800")
+                center/cover fixed no-repeat !important;
+        }
+
+        .form-container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 15px;
+        }
+
+        .form-card {
+            width: 100%;
+            max-width: 540px;
+            background: rgba(248, 241, 255, 0.88);
+            backdrop-filter: blur(9px);
+            padding: 32px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.7);
+            box-shadow: 0 10px 35px rgba(35, 20, 55, 0.22);
+        }
+
+        .form-card h1 {
+            text-align: center;
+            color: #7656A8;
+            margin-top: 0;
+        }
+
+        .form-card h2 {
+            text-align: center;
+            color: #51416F;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #746B80;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .form-card label {
+            display: block;
+            margin: 15px 0 7px;
+            color: #51416F;
+            font-weight: 600;
+        }
+
+        .form-card input,
+        .form-card textarea,
+        .form-card select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #D9CBEA;
+            border-radius: 9px;
+            font-size: 15px;
+            font-family: inherit;
+            background: rgba(255,255,255,0.94);
+            color: #302044;
+            outline: none;
+        }
+
+        .form-card input:focus,
+        .form-card textarea:focus,
+        .form-card select:focus {
+            border-color: #9875C5;
+            box-shadow: 0 0 0 3px rgba(152,117,197,0.12);
+        }
+
+        .form-card textarea {
+            height: 80px;
+            resize: vertical;
+        }
+
+        .form-card button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: linear-gradient(135deg, #9475C5, #7656A8);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .form-card button:hover {
+            background: linear-gradient(135deg, #7656A8, #5C4389);
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #7656A8;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            color: #51416F;
+        }
+
+        @media (max-width: 600px) {
+            .form-card {
+                padding: 23px;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-register-beneficiary">
+
+<div class="form-container">
+    <div class="form-card">
+
+        <h1>♥ Helping Hands</h1>
+
+        <h2>Offline Beneficiary Registration</h2>
+
+        <p class="subtitle">
+            Register people who need support from our Helping Hands community.
+        </p>
+
+        <form method="POST">
+
+            <label>Beneficiary Name *</label>
+            <input type="text" name="name"
+                   placeholder="Enter person's name" required>
+
+            <label>Address *</label>
+            <textarea name="address"
+                      placeholder="Enter complete address"
+                      required></textarea>
+
+            <label>Phone Number (Optional)</label>
+            <input type="tel" name="phone"
+                   placeholder="Enter 10-digit phone number"
+                   pattern="[0-9]{10}" maxlength="10">
+
+            <label>Item Needed *</label>
+            <select name="item_needed" required>
+                <option value="">Select an item</option>
+                <option value="Food">Food</option>
+                <option value="Clothes">Clothes</option>
+                <option value="Books">Books</option>
+                <option value="Shoes">Shoes</option>
+                <option value="Household Items">Household Items</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Required Quantity *</label>
+            <input type="text" name="quantity"
+                   placeholder="Example: 5 kg rice or 2 shirts"
+                   required>
+
+            <label>Donation Centre</label>
+            <select name="centre_id">
+                <option value="">No centre selected</option>
+
+                {% for centre in centres %}
+                <option value="{{ centre['id'] }}">
+                    {{ centre['centre_name'] }}
+                </option>
+                {% endfor %}
+
+            </select>
+
+            <button type="submit">
+                Register Beneficiary
+            </button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Donation Requests | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body.page-admin-requests {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background:
+                linear-gradient(
+                    rgba(43, 28, 65, 0.38),
+                    rgba(43, 28, 65, 0.52)
+                ),
+                url("https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1800")
+                center/cover fixed no-repeat !important;
+            padding: 35px 15px;
+            box-sizing: border-box;
+        }
+
+        .admin-requests-container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 22px;
+            background: rgba(248, 241, 255, 0.86);
+            backdrop-filter: blur(9px);
+            box-shadow: 0 10px 35px rgba(25, 10, 45, 0.22);
+            box-sizing: border-box;
+        }
+
+        .admin-requests-container h1 {
+            color: #7656A8;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .admin-requests-container h2 {
+            color: #51416F;
+            text-align: center;
+            margin-bottom: 8px;
+        }
+
+        .admin-requests-container > p {
+            text-align: center;
+            color: #655477;
+            margin-bottom: 25px;
+        }
+
+        .admin-request-list {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .admin-request-card {
+            background: rgba(255, 255, 255, 0.82);
+            border: 1px solid rgba(190, 162, 220, 0.65);
+            border-radius: 17px;
+            padding: 22px;
+            box-shadow: 0 5px 15px rgba(77, 48, 105, 0.10);
+            overflow-wrap: anywhere;
+        }
+
+        .admin-request-card h3 {
+            color: #65458F;
+            font-size: 21px;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #E5D9F2;
+        }
+
+        .admin-request-card p {
+            color: #51445F;
+            line-height: 1.65;
+            margin: 10px 0;
+        }
+
+        .admin-request-card strong {
+            color: #62477F;
+        }
+
+        .admin-requests-container > a.dashboard-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 11px 20px;
+            border-radius: 10px;
+            background: #8064B5;
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .admin-requests-container > a.dashboard-link:hover {
+            background: #61458F;
+        }
+
+        @media (max-width: 650px) {
+            .admin-requests-container {
+                padding: 18px;
+            }
+
+            .admin-request-list {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-request-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-admin-requests">
+
+<div class="container admin-requests-container">
+
+    <h1>♥ Helping Hands</h1>
+    <h2>All Donation Requests</h2>
+
+    <p>Monitor all requests submitted by receivers.</p>
+
+    {% if requests %}
+
+    <div class="admin-request-list">
+
+        {% for req in requests %}
+
+        <div class="admin-request-card">
+
+            <h3>{{ req['category'] }}</h3>
+
+            <p><strong>Receiver:</strong> {{ req['receiver_name'] }}</p>
+            <p><strong>Donor:</strong> {{ req['donor_name'] }}</p>
+            <p><strong>Description:</strong> {{ req['description'] }}</p>
+            <p><strong>Request Message:</strong> {{ req['message'] or 'No message provided' }}</p>
+            <p><strong>Donation Quantity:</strong> {{ req['quantity'] }}</p>
+            <p><strong>Request Status:</strong> {{ req['status'] }}</p>
+            <p><strong>Delivery Status:</strong> {{ req['delivery_status'] or 'Not started' }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+        <p>No donation requests found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}" class="dashboard-link">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

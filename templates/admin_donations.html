@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>All Donations | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="page-admin-donations">
+
+<div class="container donation-admin-container">
+
+    <h1>💜 Helping Hands</h1>
+    <h2>All Donations</h2>
+
+    <p>View all donations submitted by donors.</p>
+
+    {% if donations %}
+
+        <div class="admin-donation-list">
+
+            {% for donation in donations %}
+
+            <div class="admin-donation-card">
+
+                <h3>🎁 {{ donation['category'] }}</h3>
+
+                <p><strong>Donor:</strong> {{ donation['donor_name'] }}</p>
+
+                <p><strong>Description:</strong> {{ donation['description'] }}</p>
+
+                <p><strong>Quantity:</strong> {{ donation['quantity'] }}</p>
+
+                <p><strong>Location:</strong> {{ donation['location'] }}</p>
+
+                <p>
+                    <strong>Status:</strong>
+                    <span class="donation-status">
+                        {{ donation['status'] }}
+                    </span>
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No donations found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('admin_dashboard') }}"
+       class="dashboard-link">
+        ← Back to Admin Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

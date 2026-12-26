@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Centres | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            background:
+                linear-gradient(rgba(48, 32, 68, 0.48), rgba(48, 32, 68, 0.48)),
+                url("https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1800")
+                center / cover fixed no-repeat;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 25px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .intro {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 30px;
+        }
+
+        .centre-card {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin: 22px 0;
+            border-radius: 18px;
+            border: 1px solid rgba(255,255,255,0.6);
+            box-shadow: 0 8px 25px rgba(30, 15, 50, 0.18);
+        }
+
+        .centre-card h2 {
+            color: #684b91;
+            margin-top: 0;
+        }
+
+        .centre-card p {
+            margin: 12px 0;
+            color: #453b50;
+            line-height: 1.6;
+        }
+
+        .empty {
+            text-align: center;
+            background: rgba(255,255,255,0.9);
+            padding: 30px;
+            border-radius: 18px;
+        }
+
+        .empty h3 {
+            color: #684b91;
+        }
+
+        .back-link {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #8064B5;
+            color: white;
+            border-radius: 25px;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            background: #51416F;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>♥ Registered Donation Centres</h1>
+
+    <p class="intro">
+        Helping communities connect with available donations.
+    </p>
+
+    {% if centres %}
+
+        {% for centre in centres %}
+
+        <div class="centre-card">
+
+            <h2>{{ centre['centre_name'] }}</h2>
+
+            <p><strong>Address:</strong>
+                {{ centre['address'] }}</p>
+
+            <p><strong>Contact Person:</strong>
+                {{ centre['contact_person'] }}</p>
+
+            <p><strong>Phone Number:</strong>
+                {{ centre['phone'] }}</p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="empty">
+            <h3>No Donation Centres Registered Yet</h3>
+            <p>Registered centres will appear here.</p>
+        </div>
+
+    {% endif %}
+
+    <a href="{{ url_for('dashboard') }}" class="back-link">
+        ← Back to Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

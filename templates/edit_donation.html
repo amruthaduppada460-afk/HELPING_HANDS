@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Donation | Helping Hands</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="page-edit-donation">
+
+<div class="edit-container">
+
+    <h1>💜 Helping Hands</h1>
+
+    <h2>Edit Your Donation</h2>
+
+    <p>Update your donation details below.</p>
+
+    <form method="POST">
+
+        <label>Donation Category</label>
+
+        <select name="category" required>
+            {% for item in [
+                "Food",
+                "Clothes",
+                "Books and Stationery",
+                "Shoes and Household Items",
+                "Reusable Items"
+            ] %}
+            <option value="{{ item }}"
+            {% if donation['category'] == item %}selected{% endif %}>
+                {{ item }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label>Item Description</label>
+
+        <textarea name="description" rows="4" required>{{ donation['description'] }}</textarea>
+
+        <label>Quantity</label>
+
+        <input type="text" name="quantity"
+        value="{{ donation['quantity'] }}" required>
+
+        <label>Pickup / Donation Location</label>
+
+        <input type="text" name="location"
+        value="{{ donation['location'] }}" required>
+
+        <button type="submit">Update Donation</button>
+
+    </form>
+
+    <a class="back" href="{{ url_for('my_donations') }}">
+        ← Back to My Donations
+    </a>
+
+</div>
+
+</body>
+</html>

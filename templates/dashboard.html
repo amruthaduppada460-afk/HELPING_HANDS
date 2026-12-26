@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        /* Volunteer dashboard: 2 cards per row */
+        .volunteer-dashboard-links {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .volunteer-dashboard-links .dashboard-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 95px;
+            padding: 18px;
+            border-radius: 14px;
+            text-decoration: none;
+            box-sizing: border-box;
+        }
+
+        @media (max-width: 600px) {
+            .volunteer-dashboard-links {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="page-dashboard {% if role == 'receiver' %}page-receiver{% endif %}">
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-card">
+
+            <div class="dashboard-brand">
+                <img src="{{ url_for('static', filename='images/logo.svg') }}"
+                     alt="Helping Hands Logo">
+                <span>Helping Hands</span>
+            </div>
+
+            <div class="dashboard-heading">
+                <h1>Welcome, {{ name }}!</h1>
+                <p>You are logged in successfully.</p>
+            </div>
+
+            <div class="role-box">
+                <h3>Your Account Type</h3>
+                <h2>{{ role|capitalize }}</h2>
+            </div>
+
+            {% if role == "donor" %}
+
+                <h3 class="dashboard-title">Donor Dashboard</h3>
+                <p>Thank you for helping people in need.</p>
+
+                <div class="donor-dashboard-links">
+
+                    <a href="{{ url_for('add_donation') }}" class="dashboard-link">
+                        <span>＋</span>
+                        Add New Donation
+                    </a>
+
+                    <a href="{{ url_for('my_donations') }}" class="dashboard-link">
+                        <span>♥</span>
+                        My Donations
+                    </a>
+
+                    <a href="{{ url_for('donor_requests') }}" class="dashboard-link">
+                        <span>♡</span>
+                        My Donation Requests
+                    </a>
+
+                </div>
+
+            {% elif role == "receiver" %}
+
+                <h3 class="dashboard-title">Receiver Dashboard</h3>
+                <p>Find useful items donated by generous people.</p>
+
+                <div class="receiver-dashboard-links">
+
+                    <a href="{{ url_for('available_donations') }}" class="dashboard-link">
+                        <span>🎁</span>
+                        View Available Donations
+                    </a>
+
+                    <a href="{{ url_for('my_requests') }}" class="dashboard-link">
+                        <span>♡</span>
+                        My Requests
+                    </a>
+
+                </div>
+
+            {% elif role == "volunteer" %}
+
+                <h3 class="dashboard-title">Volunteer Dashboard</h3>
+                <p>Thank you for supporting our community.</p>
+                <p>You can help connect donors with people in need.</p>
+
+                <div class="volunteer-dashboard-links">
+
+                    <a href="{{ url_for('volunteer_tasks') }}" class="dashboard-link">
+                        View Volunteer Tasks
+                    </a>
+
+                    <a href="{{ url_for('register_centre') }}" class="dashboard-link">
+                        Register Donation Centre
+                    </a>
+
+                    <a href="{{ url_for('registered_centres') }}" class="dashboard-link">
+                        View Registered Donation Centres
+                    </a>
+
+                    <a href="{{ url_for('register_beneficiary') }}" class="dashboard-link">
+                        Register Offline Beneficiary
+                    </a>
+
+                    <a href="{{ url_for('offline_beneficiaries') }}" class="dashboard-link">
+                        View Offline Beneficiaries
+                    </a>
+
+                    <a href="{{ url_for('volunteer_available_donations') }}" class="dashboard-link">
+                        View Available Donations
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+            <div class="dashboard-bottom">
+
+                <a href="{{ url_for('home') }}" class="home-link">
+                    Back to Home
+                </a>
+
+                <a href="{{ url_for('logout') }}" class="auth-button logout-button">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
